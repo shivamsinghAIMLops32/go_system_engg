@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"bytes"
+	"fmt"
+)
 
 func modArray(arr []string) []string {
 	arr[0] = "2020"
@@ -47,4 +50,10 @@ func createNEWSLice() *[]int {
 	fmt.Printf("addr: %p\n", &it)
 	fmt.Printf("addr: %p\n", &it[0])
 	return &it
+}
+
+func getHeader(rawBytes []byte) []byte {
+	// bytes clone takes a slice and deep copy it to another variable
+	sl := bytes.Clone(rawBytes[:10])
+	return sl
 }
